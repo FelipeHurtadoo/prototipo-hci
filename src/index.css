@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    background: #0d1a16;
+    color: #101e1a;
+  }
+
+  /* Foco visible siempre: requisito de accesibilidad del prototipo. */
+  :focus-visible {
+    outline: 3px solid #f0a03c;
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  button {
+    font-family: inherit;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Superficie del escritorio donde se centra el telefono */
+  .desk {
+    background:
+      radial-gradient(120% 80% at 50% 0%, #17332b 0%, #0d1a16 55%, #08120f 100%);
+  }
+
+  .desk-grid {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 34px 34px;
+  }
+
+  /* Oculta la barra de scroll dentro del telefono sin perder el scroll */
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .skeleton {
+    background: linear-gradient(90deg, #e9ede9 25%, #f4f7f4 50%, #e9ede9 75%);
+    background-size: 200% 100%;
+  }
+
+  /* Etiqueta accesible solo para lectores de pantalla */
+  .sr-only-focusable:not(:focus) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
