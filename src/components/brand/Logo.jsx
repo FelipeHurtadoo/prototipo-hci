@@ -1,7 +1,7 @@
 /**
- * Identidad de CallJob.
- * El simbolo combina una burbuja de conversacion (el "llamado" de las
- * empresas) con una flecha ascendente (crecimiento profesional).
+ * Identidad de DreamJob.
+ * El simbolo combina una burbuja de conversacion (las oportunidades que
+ * abren las empresas) con una flecha ascendente (crecimiento profesional).
  * La muesca inferior izquierda es la cola de la burbuja.
  */
 export function LogoMark({ size = 44, tone = 'pine', className = '' }) {
@@ -16,7 +16,7 @@ export function LogoMark({ size = 44, tone = 'pine', className = '' }) {
       viewBox="0 0 48 48"
       fill="none"
       role="img"
-      aria-label="CallJob"
+      aria-label="DreamJob"
       className={className}
     >
       <path
@@ -39,7 +39,7 @@ export function LogoLockup({ size = 'md', tone = 'dark' }) {
     <span className="inline-flex items-center gap-2.5">
       <LogoMark size={scale} tone={tone === 'light' ? 'light' : 'pine'} />
       <span className={`font-display tracking-tight ${text} ${color}`} style={{ fontWeight: 700 }}>
-        Call<span className={accent}>Job</span>
+        Dream<span className={accent}>Job</span>
       </span>
     </span>
   )

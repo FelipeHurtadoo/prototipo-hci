@@ -27,6 +27,8 @@ export const SCREENS = [
   { code: 'UI-017', name: 'Recuperar contraseña', path: '/recuperar', group: 'Acceso' },
   { code: 'UI-018', name: 'Empleos cerca de mí', path: '/app/cerca', group: 'Búsqueda' },
   { code: 'UI-019', name: 'Mapa de navegación', path: '/mapa-navegacion', group: 'Documentación' },
+  { code: 'UI-020', name: 'Calcado', path: '/calcado', group: 'Documentación' },
+  { code: 'UI-021', name: 'Información del proyecto', path: '/proyecto', group: 'Documentación' },
 ]
 
 export const screenByCode = (code) => SCREENS.find((s) => s.code === code)

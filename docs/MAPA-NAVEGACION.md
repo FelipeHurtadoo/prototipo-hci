@@ -1,4 +1,4 @@
-# Mapa de navegación — CallJob
+# Mapa de navegación — DreamJob
 
 Este documento acompaña la sección de **mapa de navegación y prototipo navegable** del
 informe. La versión visual de este mismo mapa está en la pantalla **UI-019**, accesible en
@@ -99,7 +99,7 @@ Estos son los recorridos que conviene cronometrar y observar en la prueba con us
 
 | Paso | Pantalla | Acción |
 |---|---|---|
-| 1 | UI-001 | Abrir CallJob |
+| 1 | UI-001 | Abrir DreamJob |
 | 2 | UI-002 | Iniciar sesión |
 | 3 | UI-004 | Llegar a la pantalla principal |
 | 4 | UI-005 | Escribir un término de búsqueda |

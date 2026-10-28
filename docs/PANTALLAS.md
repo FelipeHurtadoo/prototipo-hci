@@ -1,4 +1,4 @@
-# Inventario de pantallas — CallJob
+# Inventario de pantallas — DreamJob
 
 Ficha de cada pantalla para la sección de **pantallas** del informe. La columna de estados
 indica qué situaciones se pueden provocar y capturar durante la evaluación.

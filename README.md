@@ -1,4 +1,4 @@
-# CallJob — Prototipo navegable
+# DreamJob — Prototipo navegable
 
 Prototipo de alta fidelidad de una aplicación móvil de búsqueda de empleo, construido como
 insumo para un documento de **Diseño y Evaluación de GUIs / Laboratorio de Usabilidad**

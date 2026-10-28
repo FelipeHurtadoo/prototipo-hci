@@ -21,6 +21,8 @@ import EditProfilePage from './pages/EditProfilePage'
 import NotificationsPage from './pages/NotificationsPage'
 import NearbyPage from './pages/NearbyPage'
 import NavigationMapPage from './pages/NavigationMapPage'
+import TracingPage from './pages/TracingPage'
+import ProjectInfoPage from './pages/ProjectInfoPage'
 
 /** Envuelve cada pantalla en el chasis del telefono. */
 function DeviceLayout() {
@@ -35,7 +37,7 @@ function DeviceLayout() {
 function RequireSession() {
   const { isAuthenticated } = useApp()
   const location = useLocation()
-  if (!isAuthenticated) return <Navigate to="/login" replace state={{ from: location.pathname }} />
+  if (!isAuthenticated) return <Navigate to="/login" replace state={{ from: location.pathname + location.search }} />
   return <Outlet />
 }
 
@@ -54,6 +56,8 @@ export default function App() {
     <Routes>
       {/* Documentacion: pantalla completa, fuera del telefono */}
       <Route path="/mapa-navegacion" element={<NavigationMapPage />} />
+      <Route path="/calcado" element={<TracingPage />} />
+      <Route path="/proyecto" element={<ProjectInfoPage />} />
 
       <Route element={<DeviceLayout />}>
         {/* Tramo de acceso */}

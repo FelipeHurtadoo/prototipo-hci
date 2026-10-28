@@ -83,7 +83,7 @@ export default function NavigationMapPage() {
           Mapa de navegación
         </h1>
         <p className="mt-2 max-w-[62ch] text-[15px] leading-relaxed text-white/60">
-          Arquitectura de información de CallJob. La aplicación separa un tramo lineal de acceso de un tramo
+          Arquitectura de información de DreamJob. La aplicación separa un tramo lineal de acceso de un tramo
           de navegación permanente con cinco destinos, para que la persona nunca quede sin salida dentro de un flujo.
         </p>
 

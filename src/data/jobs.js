@@ -1,5 +1,5 @@
 /**
- * Ofertas laborales simuladas de CallJob.
+ * Ofertas laborales simuladas de DreamJob.
  * Los datos estan disenados para que TODOS los filtros produzcan
  * resultados distintos y verificables durante la evaluacion de usabilidad.
  *

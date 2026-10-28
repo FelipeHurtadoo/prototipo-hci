@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Prototipo navegable de alta fidelidad de CallJob - portal movil de empleo (proyecto HCI)",
+  "description": "Prototipo navegable de alta fidelidad de DreamJob - portal movil de empleo (proyecto HCI)",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

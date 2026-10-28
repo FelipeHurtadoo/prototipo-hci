@@ -1,4 +1,4 @@
-# Decisiones de diseño e interacción — CallJob
+# Decisiones de diseño e interacción — DreamJob
 
 Este documento justifica las decisiones tomadas en el prototipo, organizadas de modo que
 puedan citarse en las secciones de **patrones de interacción**, **evaluación conceptual**,
@@ -25,7 +25,7 @@ usuarios.
 
 El verde pino como primario se eligió deliberadamente para **alejar la aplicación del azul
 corporativo** que comparten LinkedIn, Indeed y Computrabajo. El requisito del enunciado era
-que CallJob tuviera identidad propia y no pareciera copia de una plataforma existente.
+que DreamJob tuviera identidad propia y no pareciera copia de una plataforma existente.
 
 El ámbar cumple un solo papel: señalar. Al no usarse como color decorativo, cuando aparece
 la persona sabe que algo requiere su atención.

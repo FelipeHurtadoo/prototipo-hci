@@ -55,7 +55,7 @@ export default function HomePage() {
         <div className="flex items-center gap-2.5">
           <LogoMark size={32} />
           <span className="font-display text-[19px] font-bold tracking-tight text-ink">
-            Call<span className="text-pine-500">Job</span>
+            Dream<span className="text-pine-500">Job</span>
           </span>
         </div>
 

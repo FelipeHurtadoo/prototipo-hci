@@ -217,7 +217,7 @@ export default function ProfilePage() {
           </Button>
 
           <p className="mt-6 text-center text-[11.5px] leading-relaxed text-ink-mute">
-            CallJob · Prototipo académico de HCI
+            DreamJob · Prototipo académico de HCI
             <br />
             Los datos mostrados son simulados.
           </p>

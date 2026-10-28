@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { AlertCircle, Lock, Mail } from 'lucide-react'
 import Button from '../components/ui/Button'
 import { TextField } from '../components/ui/Field'
@@ -24,6 +24,8 @@ function GoogleGlyph() {
 /** UI-002 — Inicio de sesión. */
 export default function LoginPage() {
   const navigate = useNavigate()
+  // Si se llego aqui desde una ruta protegida, se vuelve a ella tras entrar.
+  const returnTo = useLocation().state?.from || '/app/inicio'
   const { login } = useApp()
   const { toast } = useToast()
 
@@ -59,7 +61,7 @@ export default function LoginPage() {
       login(email.trim())
       setLoading(false)
       toast('Sesión iniciada. Bienvenido de vuelta.')
-      navigate('/app/inicio', { replace: true })
+      navigate(returnTo, { replace: true })
     }, 900)
   }
 
@@ -70,7 +72,7 @@ export default function LoginPage() {
         <div className="pb-8 pt-8">
           <LogoMark size={52} />
           <h1 className="mt-6 font-display text-[27px] font-bold leading-tight tracking-tight text-ink">
-            Entra a CallJob
+            Entra a DreamJob
           </h1>
           <p className="mt-1.5 text-[14.5px] text-ink-mute">
             Retoma tu búsqueda donde la dejaste.

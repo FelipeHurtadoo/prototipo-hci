@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router-dom'
-import { Map, RotateCcw, Signal, Wifi, BatteryMedium } from 'lucide-react'
+import { BookOpen, Layers, Map, RotateCcw, Signal, Wifi, BatteryMedium } from 'lucide-react'
 import { useApp } from '../../context/AppContext'
+import { TEAM } from '../../data/project'
 import { LogoLockup } from '../brand/Logo'
 import ToastHost from '../ui/ToastHost'
 
@@ -63,6 +64,14 @@ export default function DeviceFrame({ children }) {
               Ver mapa de navegación
             </Link>
 
+            <Link
+              to="/calcado"
+              className="pointer-events-auto flex items-center gap-2 text-[13px] font-medium text-white/80 transition-colors hover:text-amber-400"
+            >
+              <Layers size={15} aria-hidden="true" />
+              Ver calcado
+            </Link>
+
             <button
               type="button"
               onClick={resetPrototype}
@@ -76,6 +85,43 @@ export default function DeviceFrame({ children }) {
 
         <p className="pointer-events-none max-w-[220px] text-[12px] leading-relaxed text-white/35">
           Datos simulados. Ninguna postulación se envía a una empresa real.
+        </p>
+      </aside>
+
+      {/* Panel del equipo: solo visible en pantallas anchas, a la derecha del telefono */}
+      <aside className="pointer-events-none fixed inset-y-0 right-0 z-20 hidden w-[300px] flex-col justify-between p-8 xl:flex">
+        <div className="pointer-events-auto">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/40">Integrantes</p>
+          <ul className="mt-4 space-y-4">
+            {TEAM.map((member) => (
+              <li key={member.email} className="flex items-start gap-3">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/[0.08] font-display text-[12px] font-semibold text-amber-400">
+                  {member.initials}
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-[13.5px] font-semibold leading-snug text-white/90">{member.name}</span>
+                  <a
+                    href={`mailto:${member.email}`}
+                    className="block truncate text-[12px] text-white/50 transition-colors hover:text-amber-400"
+                  >
+                    {member.email}
+                  </a>
+                </span>
+              </li>
+            ))}
+          </ul>
+
+          <Link
+            to="/proyecto"
+            className="mt-8 flex items-center gap-2 text-[13px] font-medium text-white/80 transition-colors hover:text-amber-400"
+          >
+            <BookOpen size={15} aria-hidden="true" />
+            Ver información del proyecto
+          </Link>
+        </div>
+
+        <p className="max-w-[230px] text-[12px] leading-relaxed text-white/35">
+          Diseño y Evaluación de GUIs · Laboratorio de Usabilidad · Universidad del Quindío
         </p>
       </aside>
 
