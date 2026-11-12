@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { AlertCircle, Lock, Mail, MapPin, User } from 'lucide-react'
+import { AlertCircle, Check, Circle, Lock, Mail, MapPin, User } from 'lucide-react'
 import Button from '../components/ui/Button'
 import { CheckboxField, SelectField, TextField } from '../components/ui/Field'
 import { ScreenBody, ScreenCode, ScreenHeader } from '../components/layout/Screen'
+import { Sheet } from '../components/ui/Primitives'
 import { useApp } from '../context/AppContext'
 import { useToast } from '../context/ToastContext'
 
@@ -17,6 +18,33 @@ function strengthOf(password) {
   if (/[A-Z]/.test(password) && /[a-z]/.test(password)) score += 1
   if (/\d/.test(password) || /[^\w\s]/.test(password)) score += 1
   return Math.min(score, 4)
+}
+
+/** Requisitos visibles: son los mismos criterios que suma strengthOf. */
+const PASSWORD_RULES = [
+  { label: 'Al menos 6 caracteres', test: (p) => p.length >= 6 },
+  { label: '10 caracteres o más', test: (p) => p.length >= 10 },
+  { label: 'Mayúsculas y minúsculas', test: (p) => /[A-Z]/.test(p) && /[a-z]/.test(p) },
+  { label: 'Un número o un símbolo', test: (p) => /\d/.test(p) || /[^\w\s]/.test(p) },
+]
+
+const LEGAL = {
+  terms: {
+    title: 'Términos y condiciones',
+    body: [
+      'DreamJob es un servicio para buscar ofertas de empleo y postularse a ellas. Al crear una cuenta te comprometes a registrar información veraz sobre ti y tu experiencia.',
+      'Las ofertas son publicadas por las empresas. DreamJob no garantiza la contratación ni interviene en los procesos de selección.',
+      'Puedes retirar tus postulaciones y eliminar tu cuenta en cualquier momento desde tu perfil.',
+    ],
+  },
+  privacy: {
+    title: 'Política de tratamiento de datos',
+    body: [
+      'Tus datos personales se usan solo para crear tu perfil, mostrarte ofertas cercanas y enviar tus postulaciones a las empresas que elijas.',
+      'Tu hoja de vida y datos de contacto solo los ven las empresas a las que te postulas.',
+      'Puedes consultar, corregir o eliminar tus datos cuando quieras, conforme a la Ley 1581 de 2012 de protección de datos personales.',
+    ],
+  },
 }
 
 const STRENGTH_LABEL = ['Muy débil', 'Débil', 'Aceptable', 'Buena', 'Fuerte']
@@ -40,6 +68,7 @@ export default function RegisterPage() {
   const [errors, setErrors] = useState({})
   const [formError, setFormError] = useState('')
   const [loading, setLoading] = useState(false)
+  const [legal, setLegal] = useState(null)
 
   const set = (key) => (value) => {
     setForm((f) => ({ ...f, [key]: value }))
@@ -167,6 +196,21 @@ export default function RegisterPage() {
                 </span>
               </div>
             ) : null}
+            <ul className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1" aria-label="Requisitos de la contraseña">
+              {PASSWORD_RULES.map((rule) => {
+                const ok = rule.test(form.password)
+                return (
+                  <li
+                    key={rule.label}
+                    className={['flex items-center gap-1.5 text-[12px]', ok ? 'font-medium text-pine-600' : 'text-ink-mute'].join(' ')}
+                  >
+                    {ok ? <Check size={13} aria-hidden="true" /> : <Circle size={11} aria-hidden="true" />}
+                    {rule.label}
+                    <span className="sr-only-focusable">{ok ? '(cumplido)' : '(pendiente)'}</span>
+                  </li>
+                )
+              })}
+            </ul>
           </div>
 
           <TextField
@@ -194,7 +238,19 @@ export default function RegisterPage() {
           </div>
 
           <CheckboxField
-            label="Acepto los términos y condiciones y la política de tratamiento de datos personales."
+            label={
+              <>
+                Acepto los{' '}
+                <button type="button" onClick={() => setLegal('terms')} className="font-semibold text-info underline underline-offset-2">
+                  términos y condiciones
+                </button>{' '}
+                y la{' '}
+                <button type="button" onClick={() => setLegal('privacy')} className="font-semibold text-info underline underline-offset-2">
+                  política de tratamiento de datos personales
+                </button>
+                .
+              </>
+            }
             checked={form.terms}
             onChange={set('terms')}
             error={errors.terms}
@@ -212,6 +268,21 @@ export default function RegisterPage() {
           </p>
         </form>
       </ScreenBody>
+
+      <Sheet open={Boolean(legal)} onClose={() => setLegal(null)} title={legal ? LEGAL[legal].title : ''}>
+        {legal ? (
+          <div className="space-y-3 pb-2">
+            {LEGAL[legal].body.map((paragraph) => (
+              <p key={paragraph} className="text-[14px] leading-relaxed text-ink-soft">
+                {paragraph}
+              </p>
+            ))}
+            <Button full onClick={() => setLegal(null)}>
+              Entendido
+            </Button>
+          </div>
+        ) : null}
+      </Sheet>
     </>
   )
 }

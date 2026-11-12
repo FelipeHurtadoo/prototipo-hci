@@ -7,23 +7,28 @@ import { useToast } from '../context/ToastContext'
 import { ScreenBody, ScreenCode, ScreenHeader } from '../components/layout/Screen'
 import { CompanyMark } from '../components/jobs/JobCard'
 import Button from '../components/ui/Button'
-import { TextAreaField } from '../components/ui/Field'
+import { TextAreaField, TextField } from '../components/ui/Field'
 import { EmptyState, Sheet } from '../components/ui/Primitives'
 import { initials, placeText } from '../utils/format'
 
 const MAX_MESSAGE = 300
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
 /** UI-009 — Postulación. */
 export default function ApplyPage() {
   const { id } = useParams()
   const navigate = useNavigate()
   const job = getJobById(id)
-  const { profile, resumes, primaryResume, setPrimaryResume, applyToJob, hasApplied } = useApp()
+  const { profile, updateProfile, resumes, primaryResume, setPrimaryResume, applyToJob, hasApplied } = useApp()
   const { toast } = useToast()
 
   const [message, setMessage] = useState('')
   const [resumeOpen, setResumeOpen] = useState(false)
   const [sending, setSending] = useState(false)
+  // Edicion rapida de contacto en una hoja: no se sale del flujo ni se pierde el mensaje
+  const [contactOpen, setContactOpen] = useState(false)
+  const [contact, setContact] = useState({ email: '', phone: '' })
+  const [contactErrors, setContactErrors] = useState({})
 
   if (!job) {
     return (
@@ -55,6 +60,23 @@ export default function ApplyPage() {
         </ScreenBody>
       </>
     )
+  }
+
+  const openContact = () => {
+    setContact({ email: profile.email, phone: profile.phone })
+    setContactErrors({})
+    setContactOpen(true)
+  }
+
+  const saveContact = () => {
+    const e = {}
+    if (!EMAIL_RE.test(contact.email.trim())) e.email = 'El correo debe tener el formato nombre@dominio.com'
+    if (contact.phone.replace(/\D/g, '').length < 7) e.phone = 'Escribe un número de contacto válido.'
+    setContactErrors(e)
+    if (Object.keys(e).length > 0) return
+    updateProfile({ email: contact.email.trim(), phone: contact.phone.trim() })
+    setContactOpen(false)
+    toast('Datos de contacto actualizados')
   }
 
   const send = () => {
@@ -93,7 +115,7 @@ export default function ApplyPage() {
             <h2 className="font-display text-[15.5px] font-semibold text-ink">Tus datos</h2>
             <button
               type="button"
-              onClick={() => navigate('/app/perfil/editar')}
+              onClick={openContact}
               className="flex items-center gap-1 rounded-lg px-1 py-1 text-[13px] font-semibold text-pine-600 hover:underline"
             >
               <Pencil size={13} aria-hidden="true" />
@@ -182,6 +204,45 @@ export default function ApplyPage() {
           Enviar postulación
         </Button>
       </div>
+
+      {/* Edicion rapida de contacto */}
+      <Sheet
+        open={contactOpen}
+        onClose={() => setContactOpen(false)}
+        title="Editar datos de contacto"
+        footer={
+          <div className="flex gap-2.5">
+            <Button variant="outline" className="flex-1" onClick={() => setContactOpen(false)}>
+              Cancelar
+            </Button>
+            <Button className="flex-[1.4]" onClick={saveContact}>
+              Guardar
+            </Button>
+          </div>
+        }
+      >
+        <div className="space-y-4">
+          <TextField
+            label="Correo electrónico"
+            type="email"
+            inputMode="email"
+            icon={Mail}
+            value={contact.email}
+            error={contactErrors.email}
+            onChange={(e) => setContact((c) => ({ ...c, email: e.target.value }))}
+          />
+          <TextField
+            label="Teléfono"
+            type="tel"
+            inputMode="tel"
+            icon={Phone}
+            value={contact.phone}
+            error={contactErrors.phone}
+            onChange={(e) => setContact((c) => ({ ...c, phone: e.target.value }))}
+          />
+          <p className="text-[12.5px] text-ink-mute">Tu mensaje para el empleador se conserva.</p>
+        </div>
+      </Sheet>
 
       {/* Selector de hoja de vida */}
       <Sheet open={resumeOpen} onClose={() => setResumeOpen(false)} title="Elegir hoja de vida">

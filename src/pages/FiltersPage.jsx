@@ -59,7 +59,7 @@ export default function FiltersPage() {
       <ScreenCode code="UI-007" name="Filtros" />
       <ScreenHeader
         title="Filtros"
-        subtitle="Ajusta la búsqueda a lo que necesitas"
+        subtitle="Ajusta tu búsqueda"
         right={
           <button
             type="button"

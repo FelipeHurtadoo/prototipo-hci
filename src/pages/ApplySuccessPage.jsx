@@ -77,7 +77,7 @@ export default function ApplySuccessPage() {
       </ScreenBody>
 
       <div className="shrink-0 space-y-2.5 border-t border-ink-line bg-white px-4 pb-4 pt-3">
-        <Button full onClick={() => navigate(`/app/postulaciones/${application.id}`)}>
+        <Button full onClick={() => navigate('/app/postulaciones')}>
           Ver mis postulaciones
         </Button>
         <Button full variant="outline" onClick={() => navigate('/app/buscar')}>

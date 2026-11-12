@@ -100,16 +100,17 @@ export default function JobCard({
           )}
         </div>
 
-        <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1.5">
-          <span
-            className="rounded-md px-2 py-1 text-micro font-semibold"
-            style={{ background: `${tint}14`, color: tint }}
-          >
+        {/* Metadatos en texto plano, sin forma de capsula, para que no se confundan con botones */}
+        <p className="mt-2.5 flex flex-wrap items-center gap-x-1.5 text-[12px] text-ink-mute">
+          <span className="h-1.5 w-1.5 rounded-full" style={{ background: tint }} aria-hidden="true" />
+          <span className="font-semibold" style={{ color: tint }}>
             {job.modality}
           </span>
-          <span className="rounded-md bg-paper px-2 py-1 text-micro font-semibold text-ink-soft">{job.contract}</span>
-          <span className="rounded-md bg-paper px-2 py-1 text-micro font-semibold text-ink-soft">{job.level}</span>
-        </div>
+          <span aria-hidden="true">·</span>
+          <span>{job.contract}</span>
+          <span aria-hidden="true">·</span>
+          <span>{job.level}</span>
+        </p>
 
         <div className="mt-3 flex items-center justify-between gap-2 border-t border-ink-line/70 py-2.5">
           <p className="truncate text-[13px] font-semibold text-pine-600">{salaryText(job)}</p>

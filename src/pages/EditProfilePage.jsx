@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { AlertCircle, Mail, MapPin, Phone, Plus, User, X } from 'lucide-react'
+import { AlertCircle, Mail, MapPin, Pencil, Phone, Plus, Trash2, User, X } from 'lucide-react'
 import { useApp } from '../context/AppContext'
 import { useToast } from '../context/ToastContext'
 import { ScreenBody, ScreenCode, ScreenHeader } from '../components/layout/Screen'
@@ -10,6 +10,72 @@ import { Sheet } from '../components/ui/Primitives'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 const MAX_ABOUT = 400
+
+/** Campos de cada tipo de registro del historial (experiencia y educacion). */
+const ENTRY_FIELDS = {
+  experience: {
+    noun: 'experiencia',
+    title: 'role',
+    subtitle: 'company',
+    fields: [
+      { key: 'role', label: 'Cargo', placeholder: 'Desarrollador Frontend', required: 'Escribe el cargo.' },
+      { key: 'company', label: 'Empresa', placeholder: 'Nombre de la empresa', required: 'Escribe la empresa.' },
+      { key: 'period', label: 'Periodo', placeholder: '2023 — Actualidad', required: 'Escribe el periodo.' },
+      { key: 'detail', label: 'Descripción (opcional)', placeholder: 'Qué hiciste en este cargo', multiline: true },
+    ],
+  },
+  education: {
+    noun: 'estudio',
+    title: 'program',
+    subtitle: 'school',
+    fields: [
+      { key: 'program', label: 'Programa', placeholder: 'Ingeniería de Sistemas', required: 'Escribe el programa.' },
+      { key: 'school', label: 'Institución', placeholder: 'Universidad del Quindío', required: 'Escribe la institución.' },
+      { key: 'period', label: 'Periodo', placeholder: '2021 — Actualidad', required: 'Escribe el periodo.' },
+    ],
+  },
+}
+
+/** Lista editable de experiencia o educacion. */
+function EntryList({ title, kind, items, onAdd, onEdit, onRemove }) {
+  const cfg = ENTRY_FIELDS[kind]
+  return (
+    <div>
+      <p className="mb-1.5 text-[13px] font-semibold text-ink-soft">{title}</p>
+      <ul className="space-y-2">
+        {items.map((item) => (
+          <li key={item.id} className="flex items-center gap-1 rounded-xl border border-ink-line bg-white py-1.5 pl-3.5 pr-1">
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-[14px] font-semibold text-ink">{item[cfg.title]}</p>
+              <p className="truncate text-[12.5px] text-ink-mute">
+                {item[cfg.subtitle]} · {item.period}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => onEdit(item)}
+              aria-label={`Editar ${item[cfg.title]}`}
+              className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-ink-mute transition-colors hover:bg-paper hover:text-pine-600"
+            >
+              <Pencil size={16} aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => onRemove(item.id)}
+              aria-label={`Quitar ${item[cfg.title]}`}
+              className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-ink-mute transition-colors hover:bg-danger/10 hover:text-danger"
+            >
+              <Trash2 size={16} aria-hidden="true" />
+            </button>
+          </li>
+        ))}
+      </ul>
+      <Button size="md" variant="secondary" icon={Plus} className="mt-2.5" onClick={onAdd}>
+        Agregar {cfg.noun}
+      </Button>
+    </div>
+  )
+}
 
 /** UI-015 — Editar perfil. */
 export default function EditProfilePage() {
@@ -26,7 +92,12 @@ export default function EditProfilePage() {
     phone: profile.phone,
     about: profile.about,
     skills: profile.skills,
+    experience: profile.experience,
+    education: profile.education,
   })
+  // Registro en edicion: { kind, id, values } o null
+  const [entry, setEntry] = useState(null)
+  const [entryErrors, setEntryErrors] = useState({})
   const [newSkill, setNewSkill] = useState('')
   const [errors, setErrors] = useState({})
   const [formError, setFormError] = useState('')
@@ -44,6 +115,8 @@ export default function EditProfilePage() {
       phone: profile.phone,
       about: profile.about,
       skills: [...profile.skills],
+      experience: profile.experience,
+      education: profile.education,
     })
 
   const set = (key) => (value) => {
@@ -62,6 +135,33 @@ export default function EditProfilePage() {
     setForm((f) => ({ ...f, skills: [...f.skills, clean] }))
     setNewSkill('')
   }
+
+  const openEntry = (kind, item) => {
+    const empty = Object.fromEntries(ENTRY_FIELDS[kind].fields.map((f) => [f.key, '']))
+    setEntry({ kind, id: item?.id, values: item ? { ...empty, ...item } : empty })
+    setEntryErrors({})
+  }
+
+  const saveEntry = () => {
+    const { kind, id, values } = entry
+    const e = {}
+    ENTRY_FIELDS[kind].fields.forEach((f) => {
+      if (f.required && !values[f.key].trim()) e[f.key] = f.required
+    })
+    setEntryErrors(e)
+    if (Object.keys(e).length > 0) return
+
+    const clean = Object.fromEntries(Object.entries(values).map(([k, v]) => [k, typeof v === 'string' ? v.trim() : v]))
+    setForm((f) => ({
+      ...f,
+      [kind]: id
+        ? f[kind].map((it) => (it.id === id ? { ...clean, id } : it))
+        : [...f[kind], { ...clean, id: `${kind}-${Date.now()}` }],
+    }))
+    setEntry(null)
+  }
+
+  const removeEntry = (kind) => (id) => setForm((f) => ({ ...f, [kind]: f[kind].filter((it) => it.id !== id) }))
 
   const save = () => {
     const e = {}
@@ -89,6 +189,8 @@ export default function EditProfilePage() {
         phone: form.phone.trim(),
         about: form.about.trim(),
         skills: form.skills,
+        experience: form.experience,
+        education: form.education,
       })
       setSaving(false)
       toast('Perfil actualizado')
@@ -176,6 +278,24 @@ export default function EditProfilePage() {
             hint="Un párrafo breve sobre tu perfil y lo que buscas."
           />
 
+          <EntryList
+            title="Experiencia laboral"
+            kind="experience"
+            items={form.experience}
+            onAdd={() => openEntry('experience')}
+            onEdit={(item) => openEntry('experience', item)}
+            onRemove={removeEntry('experience')}
+          />
+
+          <EntryList
+            title="Educación"
+            kind="education"
+            items={form.education}
+            onAdd={() => openEntry('education')}
+            onEdit={(item) => openEntry('education', item)}
+            onRemove={removeEntry('education')}
+          />
+
           {/* Habilidades */}
           <div>
             <p className="mb-1.5 text-[13px] font-semibold text-ink-soft">Habilidades</p>
@@ -233,6 +353,54 @@ export default function EditProfilePage() {
           </Button>
         </div>
       </div>
+
+      {/* Agregar o editar un registro de experiencia o educacion */}
+      <Sheet
+        open={Boolean(entry)}
+        onClose={() => setEntry(null)}
+        title={entry ? `${entry.id ? 'Editar' : 'Agregar'} ${ENTRY_FIELDS[entry.kind].noun}` : ''}
+        footer={
+          <div className="flex gap-2.5">
+            <Button variant="outline" className="flex-1" onClick={() => setEntry(null)}>
+              Cancelar
+            </Button>
+            <Button className="flex-[1.4]" onClick={saveEntry}>
+              {entry?.id ? 'Actualizar' : 'Agregar'}
+            </Button>
+          </div>
+        }
+      >
+        {entry ? (
+          <div className="space-y-4">
+            {ENTRY_FIELDS[entry.kind].fields.map((f) => {
+              const onChange = (e) => {
+                const value = e.target.value
+                setEntry((en) => ({ ...en, values: { ...en.values, [f.key]: value } }))
+                if (entryErrors[f.key]) setEntryErrors((p) => ({ ...p, [f.key]: undefined }))
+              }
+              return f.multiline ? (
+                <TextAreaField
+                  key={f.key}
+                  label={f.label}
+                  rows={3}
+                  value={entry.values[f.key]}
+                  placeholder={f.placeholder}
+                  onChange={onChange}
+                />
+              ) : (
+                <TextField
+                  key={f.key}
+                  label={f.label}
+                  value={entry.values[f.key]}
+                  placeholder={f.placeholder}
+                  error={entryErrors[f.key]}
+                  onChange={onChange}
+                />
+              )
+            })}
+          </div>
+        ) : null}
+      </Sheet>
 
       {/* Prevencion de perdida de datos */}
       <Sheet open={leaveOpen} onClose={() => setLeaveOpen(false)} title="Descartar cambios">

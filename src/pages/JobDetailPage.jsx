@@ -119,19 +119,14 @@ export default function JobDetailPage() {
             {placeText(job)} · {job.modality}
           </p>
 
-          <div className="mt-3 flex flex-wrap gap-2">
-            <span
-              className="rounded-md px-2.5 py-1.5 text-[12px] font-semibold"
-              style={{ background: `${tint}14`, color: tint }}
-            >
-              {job.modality}
-            </span>
-            {job.tags.map((tag) => (
-              <span key={tag} className="rounded-md bg-white px-2.5 py-1.5 text-[12px] font-medium text-ink-soft">
-                {tag}
-              </span>
-            ))}
-          </div>
+          {/* Modalidad y habilidades como texto informativo, sin forma de boton */}
+          <p className="mt-3 flex items-center gap-1.5 text-[13px] font-semibold" style={{ color: tint }}>
+            <span className="h-1.5 w-1.5 rounded-full" style={{ background: tint }} aria-hidden="true" />
+            Modalidad {job.modality.toLowerCase()}
+          </p>
+          <p className="mt-1 text-[13px] leading-relaxed text-ink-mute">
+            <span className="font-semibold text-ink-soft">Habilidades:</span> {job.tags.join(' · ')}
+          </p>
         </section>
 
         {applied ? (

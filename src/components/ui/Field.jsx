@@ -57,7 +57,8 @@ export function TextField({
             aria-pressed={reveal}
             className="-mr-1 grid h-11 w-11 shrink-0 place-items-center rounded-lg text-ink-mute transition-colors hover:bg-paper hover:text-ink"
           >
-            {reveal ? <EyeOff size={18} /> : <Eye size={18} />}
+            {/* El icono refleja el estado actual: ojo tachado = oculta, ojo abierto = visible */}
+            {reveal ? <Eye size={18} /> : <EyeOff size={18} />}
           </button>
         ) : null}
 
